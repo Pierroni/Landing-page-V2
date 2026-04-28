@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caminhar — Associação Paralisia Cerebral de Franca</title>
+  <meta name="description" content="A Caminhar é uma ONG que habilita e reabilita pessoas com Paralisia Cerebral em Franca-SP, apoiando famílias e promovendo inclusão social." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ HEADER ═══ -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#" class="header__logo">
+        <span class="header__logo-mark">C</span>
+        <span class="header__logo-text">aminhar</span>
+      </a>
+
+      <nav class="header__nav" id="nav">
+        <a href="#sobre" class="header__nav-link">A Caminhar</a>
+        <a href="#equipe" class="header__nav-link">Equipe</a>
+        <a href="#eventos" class="header__nav-link">Eventos</a>
+        <a href="#missao" class="header__nav-link">Missão</a>
+        <a href="#contato" class="header__nav-link">Contato</a>
+      </nav>
+
+      <a href="DoeAgora.html" class="btn btn--primary header__cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        Doe Agora
+      </a>
+
+      <button class="header__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════ HERO ═══ -->
+    <section class="hero" id="hero">
+      <div class="hero__bg-shapes">
+        <div class="hero__shape hero__shape--1"></div>
+        <div class="hero__shape hero__shape--2"></div>
+        <div class="hero__shape hero__shape--3"></div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal-up">Desde 1997 em Franca · SP</p>
+        <h1 class="hero__title reveal-up">
+          Cada passo<br />
+          <em>transforma</em><br />
+          vidas
+        </h1>
+        <p class="hero__subtitle reveal-up">
+          A Caminhar apoia pessoas com Paralisia Cerebral e suas famílias,
+          promovendo inclusão, cuidado e dignidade há mais de 27 anos.
+        </p>
+        <div class="hero__actions reveal-up">
+          <a href="DoeAgora.html" class="btn btn--primary btn--lg">Fazer uma doação</a>
+          <a href="#sobre" class="btn btn--ghost btn--lg">Conheça nossa história</a>
+        </div>
+      </div>
+      <div class="hero__video-wrap reveal-right">
+        <div class="hero__video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/2azed5Eu4EE"
+            title="Vídeo institucional da ONG Caminhar"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="hero__video-badge">
+          <span class="hero__video-badge-icon">▶</span>
+          <span>Vídeo institucional</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ NÚMEROS ═══ -->
+    <section class="numbers">
+      <div class="numbers__inner">
+        <div class="numbers__item reveal-up">
+          <span class="numbers__value" data-target="27">0</span>
+          <span class="numbers__unit">anos</span>
+          <p class="numbers__label">de atuação em Franca</p>
+        </div>
+        <div class="numbers__divider"></div>
+        <div class="numbers__item reveal-up">
+          <span class="numbers__value" data-target="1997">0</span>
+          <p class="numbers__label">ano de fundação</p>
+        </div>
+        <div class="numbers__divider"></div>
+        <div class="numbers__item reveal-up">
+          <span class="numbers__value" data-target="3">0</span>
+          <span class="numbers__unit">áreas</span>
+          <p class="numbers__label">saúde, social e educação</p>
+        </div>
+        <div class="numbers__divider"></div>
+        <div class="numbers__item reveal-up">
+          <span class="numbers__value" data-target="100">0</span>
+          <span class="numbers__unit">%</span>
+          <p class="numbers__label">dedicação às famílias</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ SOBRE ═══ -->
+    <section class="about" id="sobre">
+      <div class="about__inner">
+        <div class="about__text reveal-left">
+          <p class="section__label">Quem somos</p>
+          <h2 class="section__title">Uma história de<br /><em>cuidado e luta</em></h2>
+          <p class="about__body">
+            A <strong>CAMINHAR</strong> — Associação das Famílias, Pessoas e Portadores de Paralisia Cerebral de Franca — é uma Organização da Sociedade Civil que presta serviços de Proteção Social às Pessoas com Deficiência.
+          </p>
+          <p class="about__body">
+            Constituída em <strong>07/04/1997</strong>, surgiu da união de profissionais, famílias e pessoas com deficiência em busca de atendimento especializado. Hoje, é cofinanciada pela Prefeitura de Franca e conta com uma rede robusta de parcerias — incluindo a Fundação Sinha Junqueira, que viabiliza fisioterapia, fonoaudiologia e terapia ocupacional.
+          </p>
+          <p class="about__body">
+            Todo ano, em seu aniversário, realizamos a <strong>"Jornada"</strong> — um evento com palestras de profissionais qualificados que celebra os avanços e fortalece nossa comunidade.
+          </p>
+          <a href="#contato" class="btn btn--outline">Entre em contato</a>
+        </div>
+        <div class="about__image-stack reveal-right">
+          <div class="about__img-card about__img-card--main">
+            <img src="src/imagens/foto1.jpeg" alt="Equipe Caminhar em atendimento" loading="lazy" />
+          </div>
+          <div class="about__img-card about__img-card--secondary">
+            <img src="src/imagens/Eventos1.jpeg" alt="Evento anual da Caminhar" loading="lazy" />
+          </div>
+          <div class="about__img-badge">
+            <span>27<br/>anos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ MVV ═══ -->
+    <section class="mvv" id="missao">
+      <div class="mvv__inner">
+        <div class="mvv__header reveal-up">
+          <p class="section__label">Nossos pilares</p>
+          <h2 class="section__title">O que nos <em>move</em></h2>
+        </div>
+        <div class="mvv__grid">
+
+          <div class="mvv__card reveal-up">
+            <div class="mvv__card-icon mvv__card-icon--green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="mvv__card-title">Missão</h3>
+            <p class="mvv__card-body">
+              Habilitar e reabilitar pessoas com Paralisia Cerebral, apoiando a família e a comunidade como veículo de inclusão e transformação social — com atendimentos especializados que promovem qualidade de vida.
+            </p>
+          </div>
+
+          <div class="mvv__card mvv__card--accent reveal-up">
+            <div class="mvv__card-icon mvv__card-icon--pink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </div>
+            <h3 class="mvv__card-title">Visão</h3>
+            <p class="mvv__card-body">
+              Tornar-se referência no atendimento a pessoas com Paralisia Cerebral e suas famílias, contribuindo para sua melhor qualidade de vida e garantia de direitos fundamentais.
+            </p>
+          </div>
+
+          <div class="mvv__card reveal-up">
+            <div class="mvv__card-icon mvv__card-icon--green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="mvv__card-title">Valores</h3>
+            <p class="mvv__card-body">
+              Comprometimento, transparência, respeito, trabalho em equipe, solidariedade, ética e integridade — princípios que guiam cada decisão e cada atendimento.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ EQUIPE ═══ -->
+    <section class="team" id="equipe">
+      <div class="team__inner">
+        <div class="team__header reveal-up">
+          <p class="section__label">Pessoas incríveis</p>
+          <h2 class="section__title">Nossa <em>equipe</em></h2>
+          <p class="team__subtitle">Profissionais dedicados que fazem a diferença todos os dias.</p>
+        </div>
+        <div class="team__carousel-wrap">
+          <div class="team__carousel" id="teamCarousel">
+            <div class="team__slide">
+              <img src="src/imagens/bete.jpeg" alt="Membro da equipe" loading="lazy" />
+            </div>
+            <div class="team__slide">
+              <img src="src/imagens/Gus.jpeg" alt="Membro da equipe" loading="lazy" />
+            </div>
+            <div class="team__slide">
+              <img src="src/imagens/atendente.jpeg" alt="Membro da equipe" loading="lazy" />
+            </div>
+            <div class="team__slide">
+              <img src="src/imagens/Gus e outras.jpeg" alt="Equipe reunida" loading="lazy" />
+            </div>
+            <div class="team__slide">
+              <img src="src/imagens/mocaoculos2.jpeg" alt="Membro da equipe" loading="lazy" />
+            </div>
+            <div class="team__slide">
+              <img src="src/imagens/mocaoculos.jpeg" alt="Membro da equipe" loading="lazy" />
+            </div>
+            <div class="team__slide">
+              <img src="src/imagens/mocaLaranja.jpeg" alt="Membro da equipe" loading="lazy" />
+            </div>
+          </div>
+          <div class="team__controls">
+            <button class="team__btn team__btn--prev" id="teamPrev" aria-label="Foto anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="team__dots" id="teamDots"></div>
+            <button class="team__btn team__btn--next" id="teamNext" aria-label="Próxima foto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ EVENTOS ═══ -->
+    <section class="events" id="eventos">
+      <div class="events__inner">
+        <div class="events__header reveal-up">
+          <p class="section__label">Acontecimentos</p>
+          <h2 class="section__title">Nossos <em>eventos</em></h2>
+        </div>
+        <div class="events__gallery">
+          <div class="events__main-img reveal-left">
+            <img src="src/imagens/Eventos1.jpeg" alt="Evento Caminhar" id="mainEventImg" loading="lazy" />
+          </div>
+          <div class="events__thumbs reveal-right">
+            <button class="events__thumb events__thumb--active" data-src="src/imagens/Eventos1.jpeg">
+              <img src="src/imagens/Eventos1.jpeg" alt="Evento 1" loading="lazy" />
+            </button>
+            <button class="events__thumb" data-src="src/imagens/Evento2.jpeg">
+              <img src="src/imagens/Evento2.jpeg" alt="Evento 2" loading="lazy" />
+            </button>
+            <button class="events__thumb" data-src="src/imagens/Evento3.jpeg">
+              <img src="src/imagens/Evento3.jpeg" alt="Evento 3" loading="lazy" />
+            </button>
+            <button class="events__thumb" data-src="src/imagens/Evento4.jpeg">
+              <img src="src/imagens/Evento4" alt="Evento 4" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ CTA ═══ -->
+    <section class="cta">
+      <div class="cta__inner reveal-up">
+        <p class="section__label cta__label">Faça parte dessa história</p>
+        <h2 class="cta__title">Sua doação move <em>vidas</em></h2>
+        <p class="cta__body">
+          Aceitamos doações em dinheiro, roupas, calçados e parcerias para projetos. Cada contribuição fortalece nossa capacidade de atender mais famílias.
+        </p>
+        <div class="cta__actions">
+          <a href="DoeAgora.html" class="btn btn--primary btn--lg">Quero doar</a>
+          <a href="#contato" class="btn btn--ghost-dark btn--lg">Ser parceiro</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ CONTATO ═══ -->
+    <section class="contact" id="contato">
+      <div class="contact__inner">
+        <div class="contact__info reveal-left">
+          <p class="section__label">Fale conosco</p>
+          <h2 class="section__title">Estamos<br /><em>aqui para você</em></h2>
+
+          <ul class="contact__list">
+            <li class="contact__item">
+              <div class="contact__icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Endereço</strong>
+                <span>R. Ana Cláudia Lopes Diniz Coelho, 4161<br />Jardim Piratininga — Franca · SP</span>
+              </div>
+            </li>
+            <li class="contact__item">
+              <div class="contact__icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Telefone</strong>
+                <span>(16) 3721-7033</span>
+              </div>
+            </li>
+            <li class="contact__item">
+              <div class="contact__icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>E-mail</strong>
+                <span>caminharseg@hotmail.com</span>
+              </div>
+            </li>
+          </ul>
+
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Ana%20Cl%C3%A1udia%20Lopes%20Diniz%20Coelho%2C%204161%20-%20Jardim%20Piratininga%2C%20Franca%20-%20SP"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline contact__map-btn"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Abrir no Google Maps
+          </a>
+        </div>
+
+        <div class="contact__map reveal-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.9114757390776!2d-47.4116489!3d-20.5750059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b4ac85a9f2430b%3A0x67a3f3b97b0a708!2sR.%20Ana%20Cl%C3%A1udia%20Lopes%20Diniz%20Coelho%2C%204161%20Franca%20-%20SP%2C%2014407-740!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização da Caminhar no mapa"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo-mark">C</span>
+        <span class="header__logo-text">aminhar</span>
+      </div>
+      <p class="footer__copy">
+        © <span id="footerYear"></span> Caminhar — Associação das Famílias, Pessoas e Portadores de Paralisia Cerebral de Franca.
+      </p>
+      <p class="footer__dev">
+        Desenvolvido por <strong class="footer__socialtech">SocialTech</strong>
+      </p>
+    </div>
+  </footer>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

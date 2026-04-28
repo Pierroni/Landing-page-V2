@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doe Agora — Caminhar</title>
+  <meta name="description" content="Faça sua doação para a Caminhar e transforme vidas de pessoas com Paralisia Cerebral em Franca-SP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ══════════════════════════════════════════════════════
+       ESTILOS EXCLUSIVOS — PÁGINA DE DOAÇÃO
+       ══════════════════════════════════════════════════════ */
+ 
+    .donate-hero {
+      min-height: 52vh;
+      background: linear-gradient(135deg, var(--color-green-900) 0%, var(--color-green-700) 60%, var(--color-green-800) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(var(--header-h) + 4rem) 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .donate-hero__shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .07;
+      pointer-events: none;
+    }
+    .donate-hero__shape--1 {
+      width: 500px; height: 500px;
+      background: var(--color-green-500);
+      top: -180px; right: -120px;
+    }
+    .donate-hero__shape--2 {
+      width: 280px; height: 280px;
+      background: var(--color-pink-500);
+      bottom: -80px; left: -60px;
+    }
+ 
+    .donate-hero__eyebrow {
+      font-size: var(--size-xs);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-green-500);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    .donate-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(var(--size-4xl), 6vw, var(--size-7xl));
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--color-white);
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    .donate-hero__title em {
+      font-style: italic;
+      color: var(--color-pink-400);
+    }
+ 
+    .donate-hero__subtitle {
+      font-size: var(--size-lg);
+      color: rgba(255,255,255,.72);
+      line-height: 1.65;
+      max-width: 560px;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    /* ── Seção principal ────────────────────────────────── */
+    .donate-main {
+      padding: 6rem 2rem 3rem;
+      background: var(--color-neutral-50);
+    }
+ 
+    .donate-main__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+ 
+    .donate-ways__title {
+      font-family: var(--font-display);
+      font-size: var(--size-3xl);
+      font-weight: 700;
+      color: var(--color-neutral-900);
+      margin-bottom: 0.5rem;
+    }
+ 
+    .donate-ways__sub {
+      font-size: var(--size-base);
+      color: var(--color-neutral-500);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+ 
+    /* ── Tab switcher ───────────────────────────────────── */
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--color-neutral-100);
+      border-radius: var(--radius-full);
+      padding: 0.3rem;
+      margin-bottom: 2rem;
+    }
+ 
+    .tab-btn {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: var(--size-sm);
+      font-weight: 600;
+      color: var(--color-neutral-500);
+      transition: all var(--transition-base);
+    }
+ 
+    .tab-btn.is-active {
+      background: var(--color-white);
+      color: var(--color-green-700);
+      box-shadow: var(--shadow-sm);
+    }
+ 
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+ 
+    /* ── Card bancário ──────────────────────────────────── */
+    .bank-card {
+      background: var(--color-green-900);
+      border-radius: var(--radius-xl);
+      padding: 2rem 2.25rem;
+      color: var(--color-white);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .bank-card::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      top: -60px; right: -60px;
+    }
+ 
+    .bank-card__label {
+      font-size: var(--size-xs);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-green-500);
+      margin-bottom: 1.5rem;
+    }
+ 
+    .bank-card__rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+ 
+    .bank-card__row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding-bottom: 1rem;
+    }
+ 
+    .bank-card__row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+ 
+    .bank-card__key {
+      font-size: var(--size-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+    }
+ 
+    .bank-card__value {
+      font-size: var(--size-base);
+      font-weight: 500;
+      color: var(--color-white);
+      line-height: 1.45;
+    }
+ 
+    .bank-card__value--highlight {
+      font-family: var(--font-display);
+      font-size: var(--size-xl);
+      font-weight: 700;
+      color: var(--color-green-500);
+    }
+ 
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+      font-size: var(--size-xs);
+      font-weight: 600;
+      color: var(--color-pink-400);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color var(--transition-fast);
+    }
+    .copy-btn:hover { color: var(--color-pink-500); }
+    .copy-btn svg { width: 13px; height: 13px; }
+    .copy-btn.copied { color: var(--color-green-500); }
+ 
+    /* ── QR code panel ──────────────────────────────────── */
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+ 
+    .qr-frame {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--color-green-100);
+    }
+ 
+    .qr-frame img {
+      width: 240px;
+      height: 240px;
+      object-fit: contain;
+      display: block;
+    }
+ 
+    .qr-label {
+      font-size: var(--size-sm);
+      color: var(--color-neutral-500);
+      text-align: center;
+      line-height: 1.5;
+    }
+ 
+    .qr-label strong {
+      display: block;
+      font-size: var(--size-base);
+      color: var(--color-neutral-900);
+      margin-bottom: 0.25rem;
+    }
+ 
+    /* ── Coluna direita ─────────────────────────────────── */
+    .donate-impact__title {
+      font-family: var(--font-display);
+      font-size: var(--size-3xl);
+      font-weight: 700;
+      color: var(--color-neutral-900);
+      margin-bottom: 0.5rem;
+    }
+ 
+    .donate-impact__sub {
+      font-size: var(--size-base);
+      color: var(--color-neutral-500);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+ 
+    .impact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+ 
+    .impact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      border: 1px solid var(--color-neutral-100);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-base);
+    }
+ 
+    .impact-item:hover {
+      border-color: var(--color-green-100);
+      box-shadow: var(--shadow-md);
+      transform: translateX(4px);
+    }
+ 
+    .impact-item__icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-green-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-green-700);
+    }
+    .impact-item__icon svg { width: 22px; height: 22px; }
+ 
+    .impact-item__text strong {
+      display: block;
+      font-size: var(--size-base);
+      font-weight: 600;
+      color: var(--color-neutral-900);
+      margin-bottom: 0.2rem;
+    }
+ 
+    .impact-item__text span {
+      font-size: var(--size-sm);
+      color: var(--color-neutral-500);
+      line-height: 1.5;
+    }
+ 
+    /* Physical donation box */
+    .physical-box {
+      background: linear-gradient(135deg, var(--color-green-700), var(--color-green-600));
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .physical-box::after {
+      content: '';
+      position: absolute;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      bottom: -50px; right: -50px;
+    }
+ 
+    .physical-box__label {
+      font-size: var(--size-xs);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 0.75rem;
+    }
+ 
+    .physical-box__title {
+      font-family: var(--font-display);
+      font-size: var(--size-2xl);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+ 
+    .physical-box__body {
+      font-size: var(--size-base);
+      color: rgba(255,255,255,.82);
+      line-height: 1.7;
+    }
+ 
+    .physical-box__body strong { color: var(--color-white); }
+    .physical-box__body em { opacity: .75; font-style: normal; }
+ 
+    /* ── Nota de transparência ──────────────────────────── */
+    .transparency-note {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      padding: 0 0 6rem;
+    }
+ 
+    .transparency-note__inner {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: 2rem 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      border: 1px solid var(--color-neutral-100);
+      box-shadow: var(--shadow-sm);
+    }
+ 
+    .transparency-note__icon {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      background: var(--color-green-100);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-green-700);
+    }
+    .transparency-note__icon svg { width: 24px; height: 24px; }
+ 
+    .transparency-note__title {
+      font-size: var(--size-base);
+      font-weight: 600;
+      color: var(--color-neutral-900);
+      margin-bottom: 0.4rem;
+    }
+ 
+    .transparency-note__body {
+      font-size: var(--size-sm);
+      color: var(--color-neutral-500);
+      line-height: 1.65;
+    }
+ 
+    /* ── Responsivo ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .donate-main__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+ 
+    @media (max-width: 480px) {
+      .qr-frame img { width: 200px; height: 200px; }
+      .bank-card { padding: 1.5rem; }
+      .transparency-note__inner { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- ══════════════════════════════ HEADER ══ -->
+  <header class="header is-scrolled" id="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <span class="header__logo-mark">C</span>
+        <span class="header__logo-text">aminhar</span>
+      </a>
+ 
+      <nav class="header__nav" id="nav">
+        <a href="index.html#sobre"   class="header__nav-link">A Caminhar</a>
+        <a href="index.html#equipe"  class="header__nav-link">Equipe</a>
+        <a href="index.html#eventos" class="header__nav-link">Eventos</a>
+        <a href="index.html#missao"  class="header__nav-link">Missão</a>
+        <a href="index.html#contato" class="header__nav-link">Contato</a>
+      </nav>
+ 
+      <a href="DoeAgora.html" class="btn btn--primary header__cta" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        Doe Agora
+      </a>
+ 
+      <button class="header__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+ 
+  <main>
+ 
+    <!-- ══════════════════════════════ HERO ══ -->
+    <section class="donate-hero">
+      <div class="donate-hero__shape donate-hero__shape--1"></div>
+      <div class="donate-hero__shape donate-hero__shape--2"></div>
+ 
+      <p class="donate-hero__eyebrow">Cada contribuição importa</p>
+      <h1 class="donate-hero__title">
+        Sua doação move<br /><em>vidas inteiras</em>
+      </h1>
+      <p class="donate-hero__subtitle">
+        Ajude a Caminhar a continuar oferecendo atendimento especializado, apoio familiar e inclusão social para pessoas com Paralisia Cerebral em Franca-SP.
+      </p>
+    </section>
+ 
+    <!-- ══════════════════════════════ MAIN ══ -->
+    <section class="donate-main">
+      <div class="donate-main__inner">
+ 
+        <!-- COLUNA ESQUERDA — formas de doação -->
+        <div>
+          <p class="section__label">Como doar</p>
+          <h2 class="donate-ways__title">Escolha a forma<br />que preferir</h2>
+          <p class="donate-ways__sub">Aceitamos transferência bancária e PIX via QR Code. Toda doação é bem-vinda e faz diferença real.</p>
+ 
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn is-active" data-tab="bank" role="tab" aria-selected="true">
+              🏦 Dados Bancários
+            </button>
+            <button class="tab-btn" data-tab="pix" role="tab" aria-selected="false">
+              📱 PIX / QR Code
+            </button>
+          </div>
+ 
+          <!-- Painel: Dados bancários -->
+          <div class="tab-panel is-active" id="tab-bank" role="tabpanel">
+            <div class="bank-card">
+              <p class="bank-card__label">Dados para transferência</p>
+              <div class="bank-card__rows">
+                <div class="bank-card__row">
+                  <span class="bank-card__key">Banco</span>
+                  <span class="bank-card__value">SICOOB CRED ACIF — Cód. 756</span>
+                </div>
+                <div class="bank-card__row">
+                  <span class="bank-card__key">Cooperativa</span>
+                  <span class="bank-card__value bank-card__value--highlight">4321-4</span>
+                </div>
+                <div class="bank-card__row">
+                  <span class="bank-card__key">Conta Corrente</span>
+                  <span class="bank-card__value bank-card__value--highlight">2.004.509-3</span>
+                </div>
+                <div class="bank-card__row">
+                  <span class="bank-card__key">Favorecido</span>
+                  <span class="bank-card__value">CAMINHAR — Associação das Famílias, Pessoas e Portadores de Paralisia Cerebral de Franca</span>
+                </div>
+                <div class="bank-card__row">
+                  <span class="bank-card__key">CNPJ</span>
+                  <span class="bank-card__value">02.050.429/0001-19</span>
+                  <button class="copy-btn" data-copy="02.050.429/0001-19" aria-label="Copiar CNPJ">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copiar CNPJ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+          <!-- Painel: PIX -->
+          <div class="tab-panel" id="tab-pix" role="tabpanel">
+            <div class="qr-panel">
+              <div class="qr-frame">
+                <img src="src/imagens/Design sem nome.png" alt="QR Code PIX para doação à Caminhar" />
+              </div>
+              <div class="qr-label">
+                <strong>Escaneie com o app do seu banco</strong>
+                Aponte a câmera para o QR Code acima<br />para realizar sua doação via PIX.
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- COLUNA DIREITA — impacto + doações físicas -->
+        <div>
+          <p class="section__label">Por que doar</p>
+          <h2 class="donate-impact__title">Seu apoio<br />transforma realidades</h2>
+          <p class="donate-impact__sub">Veja como cada contribuição se converte em cuidado real para nossas famílias.</p>
+ 
+          <ul class="impact-list">
+            <li class="impact-item">
+              <div class="impact-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="impact-item__text">
+                <strong>Fisioterapia e reabilitação</strong>
+                <span>Custeamos sessões de fisioterapia, fonoaudiologia e terapia ocupacional para pessoas com Paralisia Cerebral.</span>
+              </div>
+            </li>
+            <li class="impact-item">
+              <div class="impact-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="impact-item__text">
+                <strong>Apoio às famílias</strong>
+                <span>Oferecemos suporte social e orientação para as famílias que nos frequentam, garantindo dignidade e direitos.</span>
+              </div>
+            </li>
+            <li class="impact-item">
+              <div class="impact-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="impact-item__text">
+                <strong>Cestas e inclusão social</strong>
+                <span>Doações permitem distribuir cestas básicas e viabilizar projetos de inclusão dentro da nossa comunidade.</span>
+              </div>
+            </li>
+            <li class="impact-item">
+              <div class="impact-item__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="impact-item__text">
+                <strong>Eventos e capacitação</strong>
+                <span>A "Jornada" anual reúne profissionais e famílias — sua doação garante que ela aconteça todos os anos.</span>
+              </div>
+            </li>
+          </ul>
+ 
+          <div class="physical-box">
+            <p class="physical-box__label">Também aceitamos</p>
+            <h3 class="physical-box__title">Doações físicas</h3>
+            <p class="physical-box__body">
+              Recebemos roupas, calçados e alimentos em nossa sede.<br />
+              <strong>R. Ana Cláudia Lopes Diniz Coelho, 4161 — Jardim Piratininga, Franca · SP</strong><br />
+              <em>De segunda a sexta, das 8h às 17h.</em>
+            </p>
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <!-- Nota de transparência -->
+      <div class="transparency-note">
+        <div class="transparency-note__inner">
+          <div class="transparency-note__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <p class="transparency-note__title">Compromisso com a transparência</p>
+            <p class="transparency-note__body">
+              A Caminhar é uma Organização da Sociedade Civil cofinanciada pela Prefeitura de Franca. Toda doação é destinada exclusivamente às atividades da associação. Acesse nossa página de Transparência para mais informações sobre a destinação dos recursos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+  </main>
+ 
+  <!-- ══════════════════════════════ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo-mark">C</span>
+        <span class="header__logo-text">aminhar</span>
+      </div>
+      <p class="footer__copy">
+        © <span id="footerYear"></span> Caminhar — Associação das Famílias, Pessoas e Portadores de Paralisia Cerebral de Franca.
+      </p>
+      <p class="footer__dev">
+        Desenvolvido por <strong class="footer__socialtech">SocialTech</strong>
+      </p>
+    </div>
+  </footer>
+ 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+ 
+    /* ── Footer year ──────────────────────── */
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+ 
+    /* ── Header hamburger ─────────────────── */
+    const hamburger = document.getElementById('hamburger');
+    const nav       = document.getElementById('nav');
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('is-open');
+      nav.classList.toggle('is-open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+ 
+    /* ── Hero entrance ────────────────────── */
+    gsap.set('.donate-hero__eyebrow, .donate-hero__title, .donate-hero__subtitle', {
+      opacity: 0, y: 30
+    });
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .to('.donate-hero__eyebrow', { opacity: 1, y: 0, duration: 0.7 }, 0.3)
+      .to('.donate-hero__title',   { opacity: 1, y: 0, duration: 0.8 }, 0.5)
+      .to('.donate-hero__subtitle',{ opacity: 1, y: 0, duration: 0.7 }, 0.7);
+ 
+    /* ── Shapes parallax ──────────────────── */
+    gsap.to('.donate-hero__shape--1', {
+      scrollTrigger: { scrub: 1.5, start: 'top top', end: 'bottom top' },
+      y: -100, ease: 'none',
+    });
+ 
+    /* ── Left column entrance ─────────────── */
+    ScrollTrigger.create({
+      trigger: '.donate-main__inner',
+      start: 'top 82%',
+      once: true,
+      onEnter() {
+        gsap.from('.tab-bar', {
+          opacity: 0, y: 20, duration: 0.5, ease: 'power2.out', delay: 0.1,
+        });
+        gsap.from('.bank-card', {
+          opacity: 0, y: 28, duration: 0.65, ease: 'back.out(1.2)', delay: 0.25,
+        });
+      },
+    });
+ 
+    /* ── Impact items stagger ─────────────── */
+    ScrollTrigger.create({
+      trigger: '.impact-list',
+      start: 'top 82%',
+      once: true,
+      onEnter() {
+        gsap.from('.impact-item', {
+          opacity: 0, x: 30, duration: 0.55,
+          ease: 'power2.out', stagger: 0.12,
+        });
+      },
+    });
+ 
+    /* ── Physical box ─────────────────────── */
+    ScrollTrigger.create({
+      trigger: '.physical-box',
+      start: 'top 88%',
+      once: true,
+      onEnter() {
+        gsap.from('.physical-box', {
+          opacity: 0, y: 20, duration: 0.6, ease: 'power2.out',
+        });
+      },
+    });
+ 
+    /* ── Transparency note ────────────────── */
+    ScrollTrigger.create({
+      trigger: '.transparency-note',
+      start: 'top 90%',
+      once: true,
+      onEnter() {
+        gsap.from('.transparency-note__inner', {
+          opacity: 0, y: 16, duration: 0.5, ease: 'power2.out',
+        });
+      },
+    });
+ 
+    /* ── Tab switcher ─────────────────────── */
+    const tabBtns   = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+ 
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-selected', b === btn);
+        });
+        tabPanels.forEach(panel => {
+          const isActive = panel.id === `tab-${target}`;
+          panel.classList.toggle('is-active', isActive);
+          if (isActive) {
+            gsap.from(panel, { opacity: 0, y: 10, duration: 0.35, ease: 'power2.out' });
+          }
+        });
+      });
+    });
+ 
+    /* ── Copy to clipboard ────────────────── */
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          btn.classList.add('copied');
+          const original = btn.innerHTML;
+          btn.textContent = '✓ Copiado!';
+          gsap.from(btn, { scale: 0.88, duration: 0.2, ease: 'back.out(2)' });
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = original;
+          }, 2200);
+        } catch {
+          btn.textContent = 'Use Ctrl+C';
+        }
+      });
+    });
+ 
+    /* ── Button micro-interactions ────────── */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () =>
+        gsap.to(btn, { scale: 1.04, duration: 0.2, ease: 'power2.out' })
+      );
+      btn.addEventListener('mouseleave', () =>
+        gsap.to(btn, { scale: 1, duration: 0.25, ease: 'power2.out' })
+      );
+    });
+  </script>
+ 
+</body>
+</html>
+ 
